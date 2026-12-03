@@ -1,0 +1,15 @@
+{
+  "name": "@racesetup/brand",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "types": "index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./tailwind-preset": "./tailwind-preset.js",
+    "./tokens.css": "./tokens.css",
+    "./constants": "./constants.ts",
+    "./assets/*": "./assets/*"
+  },
+  "peerDependencies": { "react": ">=18" }
+}

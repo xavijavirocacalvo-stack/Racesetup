@@ -1,0 +1,423 @@
+// RACESETUP — modelo de datos
+// Regla de oro: toda entidad privada lleva userId y TODAS las consultas filtran por él.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum MotoCategory {
+  PITBIKE
+  SUPERMOTARD
+  SUPERSPORT
+  SUPERBIKE
+  NAKED
+  CIRCUITO
+  OTRA
+}
+
+enum TirePosition {
+  FRONT
+  REAR
+}
+
+enum TireStatus {
+  NUEVO
+  EN_USO
+  USADO
+  RETIRADO
+}
+
+enum Weather {
+  SOLEADO
+  NUBLADO
+  LLUVIA
+  MIXTO
+  VIENTO
+  CALOR_EXTREMO
+  FRIO
+}
+
+enum TrackCondition {
+  SECA
+  HUMEDA
+  MOJADA
+  MIXTA
+}
+
+enum LapSource {
+  MANUAL
+  IMPORT
+}
+
+model User {
+  id                String              @id @default(cuid())
+  email             String              @unique
+  name              String
+  passwordHash      String
+  role              Role                @default(USER)
+  status            UserStatus          @default(ACTIVE)
+  locale            String              @default("es")
+  pressureUnit      String              @default("bar")
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  lastLoginAt       DateTime?
+  sessions          Session[]
+  resetTokens       PasswordResetToken[]
+  motorcycles       Motorcycle[]
+  components        Component[]
+  setups            SuspensionSetup[]
+  geometry          GeometryRecord[]
+  tires             Tire[]
+  tireLogs          TireLog[]
+  circuits          Circuit[]
+  trackdays         Trackday[]
+  ridingSessions    RidingSession[]
+  laps              Lap[]
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
+  userAgent  String?
+  ip         String?
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  @@index([userId])
+}
+
+model Motorcycle {
+  id            String            @id @default(cuid())
+  userId        String
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  brand         String
+  model         String
+  year          Int?
+  displacement  Int?
+  category      MotoCategory      @default(OTRA)
+  nickname      String?
+  weightKg      Float?
+  notes         String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  components    Component[]
+  setups        SuspensionSetup[]
+  geometry      GeometryRecord[]
+  tires         Tire[]
+  trackdays     Trackday[]
+
+  @@index([userId])
+}
+
+model Component {
+  id           String     @id @default(cuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  motorcycleId String
+  motorcycle   Motorcycle @relation(fields: [motorcycleId], references: [id], onDelete: Cascade)
+  type         String
+  brand        String?
+  model        String?
+  installedAt  DateTime?
+  notes        String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([userId])
+  @@index([motorcycleId])
+}
+
+model SuspensionSetup {
+  id                  String          @id @default(cuid())
+  userId              String
+  user                User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  motorcycleId        String
+  motorcycle          Motorcycle      @relation(fields: [motorcycleId], references: [id], onDelete: Cascade)
+  name                String
+  date                DateTime        @default(now())
+  // Horquilla
+  forkSpringRate      Float?
+  forkPreload         Float?
+  forkCompression     Float?
+  forkCompressionHigh Float?
+  forkRebound         Float?
+  forkOilLevel        Float?
+  forkHeight          Float?
+  // Amortiguador
+  shockSpringRate     Float?
+  shockPreload        Float?
+  shockCompression    Float?
+  shockCompressionHigh Float?
+  shockRebound        Float?
+  shockLength         Float?
+  // SAG
+  sagFrontStatic      Float?
+  sagFrontRider       Float?
+  sagRearStatic       Float?
+  sagRearRider        Float?
+  // Alturas
+  rearRideHeight      Float?
+  notes               String?
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  ridingSessions      RidingSession[]
+
+  @@index([userId])
+  @@index([motorcycleId])
+}
+
+model GeometryRecord {
+  id               String     @id @default(cuid())
+  userId           String
+  user             User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  motorcycleId     String
+  motorcycle       Motorcycle @relation(fields: [motorcycleId], references: [id], onDelete: Cascade)
+  date             DateTime   @default(now())
+  label            String?
+  forkProtrusion   Float?
+  rearRideHeight   Float?
+  wheelbase        Float?
+  rakeDeg          Float?
+  trail            Float?
+  swingarmLength   Float?
+  pivotHeight      Float?
+  rearAxlePosition Float?
+  frontSprocket    Int?
+  rearSprocket     Int?
+  chainLinks       Int?
+  measurementNotes String?
+  notes            String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  @@index([userId])
+  @@index([motorcycleId])
+}
+
+model Tire {
+  id            String          @id @default(cuid())
+  userId        String
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  motorcycleId  String?
+  motorcycle    Motorcycle?     @relation(fields: [motorcycleId], references: [id], onDelete: SetNull)
+  position      TirePosition
+  brand         String
+  model         String
+  size          String?
+  compound      String?
+  dotCode       String?
+  status        TireStatus      @default(NUEVO)
+  wearPercent   Float?
+  mountedAt     DateTime?
+  notes         String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  logs          TireLog[]
+  frontSessions RidingSession[] @relation("frontTire")
+  rearSessions  RidingSession[] @relation("rearTire")
+
+  @@index([userId])
+}
+
+model TireLog {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tireId         String
+  tire           Tire     @relation(fields: [tireId], references: [id], onDelete: Cascade)
+  date           DateTime @default(now())
+  pressureCold   Float?
+  pressureHot    Float?
+  temperatureC   Float?
+  wearPercent    Float?
+  laps           Int?
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  @@index([userId])
+  @@index([tireId])
+}
+
+model Circuit {
+  id         String     @id @default(cuid())
+  userId     String
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  location   String?
+  country    String?
+  lengthM    Int?
+  sectors    Int?       @default(3)
+  notes      String?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  trackdays  Trackday[]
+
+  @@index([userId])
+}
+
+model Trackday {
+  id              String          @id @default(cuid())
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  circuitId       String
+  circuit         Circuit         @relation(fields: [circuitId], references: [id], onDelete: Restrict)
+  motorcycleId    String?
+  motorcycle      Motorcycle?     @relation(fields: [motorcycleId], references: [id], onDelete: SetNull)
+  date            DateTime
+  organizer       String?
+  ambientTempC    Float?
+  trackTempC      Float?
+  weather         Weather?
+  trackCondition  TrackCondition?
+  notes           String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  ridingSessions  RidingSession[]
+
+  @@index([userId])
+  @@index([userId, date])
+}
+
+model RidingSession {
+  id                String           @id @default(cuid())
+  userId            String
+  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trackdayId        String
+  trackday          Trackday         @relation(fields: [trackdayId], references: [id], onDelete: Cascade)
+  number            Int
+  name              String?
+  startTime         String?
+  setupId           String?
+  setup             SuspensionSetup? @relation(fields: [setupId], references: [id], onDelete: SetNull)
+  frontTireId       String?
+  frontTire         Tire?            @relation("frontTire", fields: [frontTireId], references: [id], onDelete: SetNull)
+  rearTireId        String?
+  rearTire          Tire?            @relation("rearTire", fields: [rearTireId], references: [id], onDelete: SetNull)
+  frontPressureCold Float?
+  frontPressureHot  Float?
+  rearPressureCold  Float?
+  rearPressureHot   Float?
+  ambientTempC      Float?
+  trackTempC        Float?
+  weather           Weather?
+  trackCondition    TrackCondition?
+  notes             String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  laps              Lap[]
+
+  @@index([userId])
+  @@index([trackdayId])
+}
+
+model Lap {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId   String
+  session     RidingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  lapNumber   Int
+  timeMs      Int
+  sectorsMs   Int[]
+  valid       Boolean       @default(true)
+  source      LapSource     @default(MANUAL)
+  notes       String?
+  createdAt   DateTime      @default(now())
+
+  @@index([userId])
+  @@index([sessionId])
+}
+
+// ───────────── Plataforma / administración ─────────────
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model ContentBlock {
+  id        String   @id @default(cuid())
+  kind      String   // "faq" | "announcement" | "changelog"
+  title     String
+  body      String
+  locale    String   @default("es")
+  published Boolean  @default(true)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([kind, published])
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  target    String?
+  meta      Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
+}
+
+model ErrorLog {
+  id        String   @id @default(cuid())
+  level     String   @default("error")
+  message   String
+  stack     String?
+  path      String?
+  userId    String?
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model RateLimit {
+  key       String   @id
+  count     Int
+  resetAt   DateTime
+}

@@ -1,0 +1,25 @@
+semana,dia,canal,formato,pieza,recurso,objetivo,estado
+1,lunes,Instagram,Carrusel,Lanzamiento «Deja la libreta en el box»,ig-01..ig-06,Presentación,borrador
+1,miércoles,TikTok/Reels,Vídeo 20 s,Guion 1 «¿Qué clics llevabas en marzo?»,tiktok-01,Alcance,borrador
+1,viernes,Instagram,Post,«Tu moto. Tus datos.»,promo-1,Marca,borrador
+2,lunes,TikTok/Reels,Vídeo 30 s,Guion 2 «Mete tus tiempos en 10 s»,tiktok-02,Tutorial,borrador
+2,miércoles,Instagram,Carrusel texto,«Precarga compresión y rebote»,nuevo,Educación,borrador
+2,viernes,Instagram,Post,«¿Qué cambiaste la última vez?»,promo-2,Producto,borrador
+3,lunes,TikTok/Reels,Vídeo 25 s,Guion 3 «Libreta vs RACESETUP»,tiktok-03,Alcance,borrador
+3,miércoles,Instagram,Post,«Del cronómetro a la gráfica»,promo-3,Producto,borrador
+3,viernes,Instagram,Historias,Encuesta «¿Qué te cuesta recordar?»,nuevo,Comunidad,borrador
+4,lunes,TikTok/Reels,Vídeo 35 s,Guion 4 «¿Qué es el SAG?»,grabación,Educación,borrador
+4,miércoles,Instagram,Post,Jornada completa,captura,Producto,borrador
+4,viernes,Web,Artículo,«Cómo medir el SAG paso a paso» (SEO),—,SEO,borrador
+5,lunes,TikTok/Reels,Vídeo 20 s,Guion 5 «Compara dos setups»,grabación,Producto,borrador
+5,miércoles,Instagram,Post,«¿Presión en frío o en caliente?»,nuevo,Educación,borrador
+5,viernes,Instagram,Post,Para cada categoría,nuevo,Comunidad,borrador
+6,lunes,TikTok/Reels,Vídeo 20 s,Guion 6 «El PDF para tu mecánico»,grabación,Producto,borrador
+6,miércoles,Instagram,Post,Informe PDF,ig-05,Producto,borrador
+6,viernes,Web,Artículo,«Qué anotar en cada tanda de un trackday» (SEO),—,SEO,borrador
+7,lunes,TikTok/Reels,Vídeo 30 s,Guion 7 «Un asistente que no inventa»,grabación,Confianza,borrador
+7,miércoles,Instagram,Post,Privacidad,nuevo,Confianza,borrador
+7,viernes,Email,Contacto individual,Plantilla a clubes de trackdays,SALES_COPY.md,Alianzas,borrador
+8,lunes,TikTok/Reels,Vídeo 15 s,Guion 8 «Instálala como app»,grabación,Activación,borrador
+8,miércoles,Instagram,Reel,Instalación,guion 8,Activación,borrador
+8,viernes,Todos,Revisión,Métricas reales y ajuste del calendario,—,Análisis,pendiente
