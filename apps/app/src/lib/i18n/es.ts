@@ -1,0 +1,37 @@
+/** Diccionario base (español). Las claves son estables: el inglés u otros idiomas se añaden en archivos paralelos. */
+export const es = {
+  nav: {
+    dashboard: "Panel",
+    motorcycles: "Motos",
+    setups: "Suspensión",
+    geometry: "Geometría",
+    tires: "Neumáticos",
+    trackdays: "Jornadas",
+    circuits: "Circuitos",
+    laps: "Tiempos",
+    compare: "Comparador",
+    reports: "Informes",
+    assistant: "Asistente",
+    profile: "Perfil",
+    admin: "Administración",
+    more: "Más",
+    logout: "Cerrar sesión",
+  },
+  common: {
+    save: "Guardar",
+    cancel: "Cancelar",
+    delete: "Eliminar",
+    edit: "Editar",
+    create: "Crear",
+    add: "Añadir",
+    back: "Volver",
+    loading: "Cargando…",
+    empty: "Todavía no hay registros.",
+    confirmDelete: "¿Seguro que quieres eliminarlo? Esta acción no se puede deshacer.",
+    saved: "Guardado",
+    error: "Ha ocurrido un error",
+    download: "Descargar",
+    share: "Compartir",
+  },
+};
+export type Dict = typeof es;

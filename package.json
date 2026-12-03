@@ -1,0 +1,16 @@
+{
+  "name": "racesetup",
+  "private": true,
+  "version": "1.0.0",
+  "description": "RACESETUP — cuaderno técnico digital para pilotos de moto en circuito",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:app": "npm run dev -w @racesetup/app",
+    "dev:web": "npm run dev -w @racesetup/web",
+    "build": "npm run build -w @racesetup/app && npm run build -w @racesetup/web",
+    "test": "npm run test -w @racesetup/app",
+    "test:e2e": "npm run test:e2e -w @racesetup/app",
+    "lint": "npm run typecheck -w @racesetup/app && npm run typecheck -w @racesetup/web"
+  },
+  "engines": { "node": ">=20" }
+}

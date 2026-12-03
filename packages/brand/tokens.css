@@ -1,0 +1,16 @@
+/* RACESETUP — tokens de diseño (fuente única de verdad de la identidad visual) */
+:root {
+  --rs-black: #111315;
+  --rs-graphite: #34383D;
+  --rs-lime: #B7F000;
+  --rs-white: #FFFFFF;
+  --rs-ink-900: #0B0C0D;
+  --rs-ink-700: #181B1E;
+  --rs-ink-600: #1F2326;
+  --rs-graphite-500: #4A4F55;
+  --rs-graphite-300: #9AA0A6;
+  --rs-red: #FF4D4D;
+  --rs-amber: #FFB020;
+  --rs-blue: #3DA9FC;
+  --rs-radius: 4px;
+}
