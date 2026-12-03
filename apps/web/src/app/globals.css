@@ -1,0 +1,40 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800-italic.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@racesetup/brand/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body { @apply bg-ink text-white font-sans antialiased; }
+  ::selection { background: #B7F000; color: #111315; }
+  :focus-visible { outline: 2px solid #B7F000; outline-offset: 2px; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-5 sm:px-8; }
+  .channel { @apply font-mono text-[11px] uppercase tracking-[0.2em] text-lime; }
+  .h-display { @apply font-display font-extrabold italic uppercase leading-[0.88] tracking-tight; }
+  .h-section { @apply font-display text-4xl sm:text-5xl font-bold uppercase leading-none; }
+  .lead { @apply text-lg text-graphite-200 leading-relaxed; }
+  .btn { @apply inline-flex items-center justify-center gap-2 h-12 px-6 rounded font-semibold transition-colors; }
+  .btn-primary { @apply btn bg-lime text-ink hover:bg-lime-300; }
+  .btn-ghost { @apply btn border border-graphite-500 text-white hover:border-lime hover:text-lime; }
+  .card { @apply rounded-md border border-graphite-700 bg-ink-700; }
+  .grid-bg { @apply bg-grid-track bg-grid; }
+  .kerb { @apply h-1 bg-kerb; }
+  .input { @apply w-full h-11 px-3 rounded bg-ink border border-graphite-500 text-white placeholder:text-graphite-400 focus:border-lime focus:outline-none focus:ring-1 focus:ring-lime; }
+  textarea.input { @apply h-auto py-2; }
+  .prose-legal h2 { @apply font-display text-2xl font-bold uppercase mt-10 mb-3; }
+  .prose-legal p, .prose-legal li { @apply text-graphite-200 leading-relaxed mb-3; }
+  .prose-legal ul { @apply list-disc pl-6 mb-4; }
+  .prose-legal strong { @apply text-white; }
+}

@@ -10,3 +10,4 @@ test-results
 .mail-outbox
 *.tsbuildinfo
 next-env.d.ts
+marketing/.build
